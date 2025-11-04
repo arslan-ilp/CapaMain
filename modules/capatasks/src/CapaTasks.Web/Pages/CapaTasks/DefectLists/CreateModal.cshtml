@@ -1,0 +1,44 @@
+@page
+@using Microsoft.AspNetCore.Mvc.Localization
+@using CapaTasks.Localization
+@using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
+@using CapaTasks.Web.Pages.CapaTasks.DefectLists
+@using CapaTasks.DefectLists;
+@using System.Globalization
+@inject IHtmlLocalizer<CapaTasksResource> L
+@model CreateModalModel
+@{
+    Layout = null;
+}
+
+
+<form data-ajaxForm="true" asp-page="/CapaTasks/DefectLists/CreateModal" autocomplete="off">
+    <abp-modal id="DefectListCreateModal">
+        <abp-modal-header title="@L["NewDefectList"].Value"></abp-modal-header>
+
+        <abp-modal-body>
+@*//<suite-custom-code-block-1>*@
+@*//</suite-custom-code-block-1>*@
+                
+                    
+                    
+
+            <abp-input asp-for="DefectList.Name"    />
+
+
+            <abp-input asp-for="DefectList.Count"    />
+
+                    
+                
+@*//<suite-custom-code-block-2>*@
+@*//</suite-custom-code-block-2>*@
+@*//<suite-custom-code-block-3>*@
+@*//</suite-custom-code-block-3>*@
+        </abp-modal-body>
+
+        <abp-modal-footer buttons="@(AbpModalButtons.Cancel|AbpModalButtons.Save)">
+@*//<suite-custom-code-block-4>*@
+@*//</suite-custom-code-block-4>*@
+        </abp-modal-footer>
+    </abp-modal>
+</form>

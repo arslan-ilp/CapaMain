@@ -1,0 +1,45 @@
+{
+  "folders": {
+    "items": {
+      "src": {}
+    }
+  },
+  "packages": {
+    "CapaTasks.Domain": {
+      "path": "src/CapaTasks.Domain/CapaTasks.Domain.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.Application.Contracts": {
+      "path": "src/CapaTasks.Application.Contracts/CapaTasks.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.Application": {
+      "path": "src/CapaTasks.Application/CapaTasks.Application.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.EntityFrameworkCore": {
+      "path": "src/CapaTasks.EntityFrameworkCore/CapaTasks.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.HttpApi": {
+      "path": "src/CapaTasks.HttpApi/CapaTasks.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.HttpApi.Client": {
+      "path": "src/CapaTasks.HttpApi.Client/CapaTasks.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.Web": {
+      "path": "src/CapaTasks.Web/CapaTasks.Web.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.Domain.Shared": {
+      "path": "src/CapaTasks.Domain.Shared/CapaTasks.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "CapaTasks.Installer": {
+       "path": "src/CapaTasks.Installer/CapaTasks.Installer.abppkg",
+       "folder": "src"
+    }
+  }
+}

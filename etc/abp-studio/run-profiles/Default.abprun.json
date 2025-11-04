@@ -1,0 +1,18 @@
+﻿{
+  "applications": {
+    "CapaMain.Web": {
+      "type": "dotnet-project",
+      "launchUrl": "https://localhost:44366",
+      "path": "../../../src/CapaMain.Web/CapaMain.Web.csproj",
+      "kubernetesService": ".*-web$",
+      "healthCheckEndpoint": "/health-status",
+      "healthUiEndpoint": "/health-ui",
+      "execution": {
+        "order": 2
+      }
+    }
+  },
+  "containers": {
+    "serviceName": "CapaMain-Containers",
+  }
+}

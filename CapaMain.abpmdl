@@ -1,0 +1,100 @@
+{
+  "template": "app",
+  "imports": {
+    "Volo.Abp.LeptonXTheme": {
+      "version": "4.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.TextTemplateManagement": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.LanguageManagement": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.FileManagement": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.OpenIddict.Pro": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.Gdpr": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.AuditLogging.Pro": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Saas": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.Identity.Pro": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.Account.Pro": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.SettingManagement": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.PermissionManagement": {
+      "version": "9.2.0",
+      "isInstalled": true
+    },
+    "Volo.Abp.FeatureManagement": {
+      "version": "9.2.0",
+      "isInstalled": true
+    }
+  },
+  "folders": {
+    "items": {
+      "src": {}
+    }
+  },
+  "packages": {
+    "CapaMain.Application": {
+      "path": "src/CapaMain.Application/CapaMain.Application.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.Domain.Shared": {
+      "path": "src/CapaMain.Domain.Shared/CapaMain.Domain.Shared.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.Application.Contracts": {
+      "path": "src/CapaMain.Application.Contracts/CapaMain.Application.Contracts.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.HttpApi": {
+      "path": "src/CapaMain.HttpApi/CapaMain.HttpApi.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.HttpApi.Client": {
+      "path": "src/CapaMain.HttpApi.Client/CapaMain.HttpApi.Client.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.Web": {
+      "path": "src/CapaMain.Web/CapaMain.Web.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.EntityFrameworkCore": {
+      "path": "src/CapaMain.EntityFrameworkCore/CapaMain.EntityFrameworkCore.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.DbMigrator": {
+      "path": "src/CapaMain.DbMigrator/CapaMain.DbMigrator.abppkg",
+      "folder": "src"
+    },
+    "CapaMain.Domain": {
+      "path": "src/CapaMain.Domain/CapaMain.Domain.abppkg",
+      "folder": "src"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <Import Project="..\..\common.props" />
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>CapaTasks</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MiniExcel" Version="1.41.1" />
+    <PackageReference Include="Volo.Abp.AutoMapper" Version="9.2.0" />
+    <PackageReference Include="Volo.Abp.Ddd.Application" Version="9.2.0" />
+    <ProjectReference Include="..\CapaTasks.Application.Contracts\CapaTasks.Application.Contracts.csproj" />
+    <ProjectReference Include="..\CapaTasks.Domain\CapaTasks.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

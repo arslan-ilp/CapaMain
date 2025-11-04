@@ -1,0 +1,74 @@
+services:
+  capamain-web:
+    image: capamain-web:latest
+    container_name: capamain-web
+    hostname: capamain-web
+    build:
+      context: ../../
+      dockerfile: src/CapaMain.Web/Dockerfile.local
+    environment:
+      - ASPNETCORE_URLS=https://+:8081;http://+:8080;
+      - Kestrel__Certificates__Default__Path=/app/certs/localhost.pfx
+      - Kestrel__Certificates__Default__Password=64913d86-f274-4cdc-ba2f-b3239a2a89d9
+      - App__SelfUrl=https://localhost:44366
+      - App__HealthCheckUrl=http://capamain-web:8080/health-status
+      - AuthServer__RequireHttpsMetadata=false
+      - AuthServer__Authority=http://capamain-web:8080      
+      - ConnectionStrings__Default=Data Source=sql-server;Initial Catalog=CapaMain;User Id=sa;Password=myPassw0rd;MultipleActiveResultSets=true;TrustServerCertificate=True;
+    ports:
+      - "44366:8081"
+    depends_on:
+      sql-server:
+        condition: service_healthy
+    restart: on-failure
+    volumes:
+      - ./certs:/app/certs
+    networks:
+      - abp-network
+
+  
+
+  
+  db-migrator:
+    image: capamain-db-migrator:latest
+    container_name: db-migrator
+    build:
+      context: ../../
+      dockerfile: src/CapaMain.DbMigrator/Dockerfile.local
+    environment:
+      - OpenIddict__Applications__CapaMain_Web__RootUrl=https://localhost:44366
+      - OpenIddict__Applications__CapaMain_Swagger__RootUrl=https://localhost:44355
+      - ConnectionStrings__Default=Data Source=sql-server;Initial Catalog=CapaMain;User Id=sa;Password=myPassw0rd;MultipleActiveResultSets=true;TrustServerCertificate=True;
+    restart: on-failure
+    depends_on:
+      sql-server:
+        condition: service_healthy
+    networks:
+      - abp-network
+  
+  sql-server:
+    container_name: sql-server
+    image: mcr.microsoft.com/azure-sql-edge:1.0.7
+    ports:
+      - "1434:1433"
+    environment:
+      SA_PASSWORD: "myPassw0rd"
+      ACCEPT_EULA: "Y"
+    volumes:
+      - sqldata:/var/opt/mssql
+    networks:
+      - abp-network
+    healthcheck:
+      test: /opt/mssql-tools/bin/sqlcmd -S sql-server -U sa -P "myPassw0rd" -Q "SELECT 1" -C -b -o /dev/null
+      interval: 10s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  sqldata:
+    name: capamain_sqldata
+networks:
+  abp-network:
+    name: capamain-network
+    driver: bridge
